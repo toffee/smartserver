@@ -7,7 +7,7 @@
   with_items: "{{librenms_devices}}"
   
 - name: "set api token"
-  shell: "podman exec mariadb mariadb -u root -h 127.0.0.1 librenms -e \"INSERT IGNORE INTO api_tokens (user_id,token_hash,description,disabled) VALUES (1,'{{librenms_api_token}}','web app usage',0);\""
+  shell: "podman exec mariadb mariadb -u root -h 127.0.0.1 librenms -e \"INSERT IGNORE INTO personal_access_tokens  (id,tokenable_type,tokenable_id,name,token,abilities,expires_at) VALUES (1,'App\\Models\\User',1,'web app usage','{{librenms_api_token}}','[\\\"*\\\"]', NULL);\""
 #  shell: "podman exec mariadb mariadb -u root -h 127.0.0.1 librenms -e \"INSERT IGNORE INTO api_tokens (user_id,token_hash,description,disabled) VALUES (1,'{{librenms_api_token | replace('$', '\\$') }}','web app usage',0);\""
   changed_when: no
   
