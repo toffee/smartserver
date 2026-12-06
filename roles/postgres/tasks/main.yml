@@ -1,6 +1,6 @@
 - name: set version
   set_fact:
-    postgres_version: "18-3.6-alpine"
+    postgres_version: "18-3.7-alpine"
   tags: [ 'update_notifier_config' ]
 
 - name: "create user and group => user or group does not exists"

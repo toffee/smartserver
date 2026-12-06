@@ -1,7 +1,7 @@
 - name: set terminus version
   set_fact:
-    terminus_version: '24.10.4'
-    tasmota_version: '15.6.0'
+    terminus_version: '25.12.6'
+    tasmota_version: '16.0.0'
   tags: [ 'update_notifier_config' ]
 
 #for building openHAB bindings (like snapcast, proheat, digiplex) needs the follwoing:
@@ -29,8 +29,8 @@
 - name: prepare needed directories
   vars:
     directories:
-      - { mode: "u=rwx,g=rx,o=", owner: "root", group: "root", path: "{{ global_log }}rsyslog/" }
-      - { mode: "u=rwx,g=rx,o=rx", owner: "root", group: "root", path: "/etc/rsyslog.d/" }
+      - { mode: "u=rwx,g=rwx,o=rwx", owner: "root", group: "root", path: "{{ global_log }}rsyslog/" }
+      - { mode: "u=rwx,g=rxw,o=rxw", owner: "root", group: "root", path: "/etc/rsyslog.d/" }
   include_tasks: roles/_shared/create_directories.yml
 
 - name: copy config
@@ -41,8 +41,8 @@
     group: root
     mode: "{{item.mode}}"
   with_items:
-    - { mode: "u=rw,g=,o=", path: "/etc/rsyslog.d/01-terminus.frule" }
-    - { mode: "u=rw,g=,o=", path: "/etc/rsyslog.d/remote.conf" }
+    - { mode: "u=rw,g=r,o=r", path: "/etc/rsyslog.d/01-terminus.frule" }
+    - { mode: "u=rw,g=r,o=r", path: "/etc/rsyslog.d/remote.conf" }
   notify: "restart rsyslog"
 
 - name: "create systemd service"
