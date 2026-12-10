@@ -1,6 +1,14 @@
+# How to upgade to new major version
+# 1. Backup full: podman exec -t postgres pg_dumpall -U postgres > /tmp/full_backup_pg18.sql
+# 2. Stop container and move data: systemctl stop postgres.service
+#                                  mv /smartserver/var/lib/postgres/18 /tmp/pg18_data_backup
+# 3. Update version and runt this ansible script
+# 4. Import data: cat /tmp/full_backup_pg18.sql | podman exec -i postgres psql -U postgres
+# 5. (optional) Delete backup data: rm -rf /tmp/full_backup_pg18.sql; rm -rf /tmp/pg18_data_backup
+
 - name: set version
   set_fact:
-    postgres_version: "18-3.7-alpine"
+    postgres_version: "19-3.7-alpine"
   tags: [ 'update_notifier_config' ]
 
 - name: "create user and group => user or group does not exists"
