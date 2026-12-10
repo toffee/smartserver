@@ -26,3 +26,26 @@
     path: "{{htdocs_path}}nextcloud-{{nextcloud_version}}/apps/user_saml/lib/Listener/LoginEventListener.php"
     regexp: '^(\s*)(\$this->sessionService->storeSessionDataInDatabase\([^)]*\);)'
     replace: '\1try { \2 } catch (\\OC\\Authentication\\Exceptions\\InvalidTokenException $e) {}'
+
+# Workaround for Memories app bug (wrong exiftool file)
+# podman exec php php /smartserver/htdocs/nextcloud/occ memories:index
+# failed to copy eperl-234sdgzw87399443s-13.59 binary from /smartserver/htdocs/nextcloud/apps/memories/bin-ext/exiftool-amd64-glibc to /tmp/eperl-234sdgzw87399443s-13.59-0902a432
+- name: Check if Memories app bin-ext directory exists
+  ansible.builtin.stat:
+    path: "{{htdocs_path}}nextcloud-{{nextcloud_version}}/apps/memories/bin-ext/eperl-amd64-glibc"
+  register: memories_eperl_bin
+
+- name: Create exiftool-amd64-glibc symlink workaround for Nextcloud Memories
+  ansible.builtin.file:
+    src: "{{htdocs_path}}nextcloud-{{nextcloud_version}}/apps/memories/bin-ext/eperl-amd64-glibc"
+    dest: "{{htdocs_path}}nextcloud-{{nextcloud_version}}/apps/memories/bin-ext/exiftool-amd64-glibc"
+    state: link
+    owner: wwwrun
+    group: "{{ nextcloud_group | default('users') }}"
+    force: true
+  when: memories_eperl_bin.stat.exists
+
+# other option would be to install the exiftool inside php container and configure memories app to use it
+#- name: Fix email sending domain
+#  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:app:set memories exiftool --value=/usr/bin/exiftool"
+#  changed_when: true
