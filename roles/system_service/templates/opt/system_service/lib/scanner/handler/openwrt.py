@@ -506,7 +506,10 @@ class OpenWRT(_handler.Handler):
         start = datetime.now()
         r = self._post(ip, json)
         Helper.logProfiler(self, start, "Networks of '{}' fetched".format(ip))
-        return self._parseResult(ip, r, "device_list")
+        try:
+            return self._parseResult(ip, r, "device_list")
+        except UbusResponseException:
+            return {}
 
     def _getWifiInterfaceDetails(self, ip, session, interface ):
         json = { "jsonrpc": "2.0", "id": 1, "method": "call", "params": [ session, "hostapd.{}".format(interface), "get_status", {} ] }
