@@ -45,6 +45,19 @@
     - { mode: "u=rw,g=r,o=r", path: "/etc/rsyslog.d/remote.conf" }
   notify: "restart rsyslog"
 
+# Fix error 
+# file '/smartserver/var/log/rsyslog/terminus.log': open error: Permission denied [v8.2608.0 try https://www.rsyslog.com/e/2433 ]
+# action 'action-2-builtin:omfile' suspended (module 'builtin:omfile'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2608.0 try https://www.rsyslog.com/e/2007 ]
+- name: Set SELinux var_log_t context for custom rsyslog directory
+  community.general.sefcontext:
+    target: '{{ global_log }}/rsyslog(/.*)?'
+    setype: var_log_t
+    state: present
+
+- name: Apply SELinux context to /smartserver/var/log/rsyslog
+  ansible.builtin.command: restorecon -Rv {{ global_log }}/rsyslog
+  changed_when: false
+
 - name: "create systemd service"
   template:
     src: "templates/etc/systemd/system/screenoff.service"

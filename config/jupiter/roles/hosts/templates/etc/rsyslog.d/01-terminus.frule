@@ -1,8 +1,11 @@
 #
 # terminus  messages into separate file and stop their further processing
 #
-if      ($fromhost-ip == '{{ terminus_ip }}') \
-then {
-        -{{global_log}}rsyslog/terminus.log
-        stop
+if ($fromhost-ip == '192.168.120.1') then {
+    action(type="omfile" 
+           File="/smartserver/var/log/rsyslog/terminus.log"
+           createDirs="on"
+           fileCreateMode="0644"
+           dirCreateMode="0755")
+    stop
 }
