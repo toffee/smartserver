@@ -1,0 +1,28 @@
+# Not sure it's really needed
+- name: Enable Nextcloud mail_smtpoverwrite permanent
+  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:system:set mail_smtpoverwrite --value=true --type=boolean"
+  changed_when: true
+  
+- name: Fix configuration warning "Server has no maintenance window start time configured"
+  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:system:set maintenance_window_start --value=5 --type=int"
+  changed_when: true
+  
+# Fix 550 Sender domain must match the authenticated account domain when from emauil adress is wrong.
+- name: Fix email sending from address
+  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:system:set mail_from_address --value=home"
+  changed_when: true
+  
+- name: Fix email sending domain
+  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:system:set mail_domain --value=toffee.ro"
+  changed_when: true
+
+# Workaround for "error: Unknown error occurred for card_nextcloud_local_daniel_contacts/contacts: 503, message='Service Unavailable', url='https://nextcloud.jupiter.toffee.ro/remote.php/dav/addressbooks/users/daniel/contacts/'"
+# Cauza tehnică: În versiunile recente de Nextcloud / user_saml, listener-ul LoginEventListener ascultă evenimentul global UserLoggedInEvent 
+# (care se declanșează la orice autentificare, inclusiv WebDAV Basic Auth fără cookie-uri de sesiune) și apelează SessionService::storeSessionDataInDatabase() 
+# fără să verifice dacă utilizatorul s-a logat prin SAML sau printr-o cerere API/WebDAV stateless. 
+# Deoarece nu există un token de sesiune în baza de date (oc_authtoken), PublicKeyTokenProvider aruncă InvalidTokenException, iar SabreDAV îl transformă într-un 503 Service Unavailable.
+- name: Patch user_saml LoginEventListener for stateless WebDAV Basic Auth
+  ansible.builtin.replace:
+    path: "{{htdocs_path}}nextcloud-{{nextcloud_version}}/apps/user_saml/lib/Listener/LoginEventListener.php"
+    regexp: '^(\s*)(\$this->sessionService->storeSessionDataInDatabase\([^)]*\);)'
+    replace: '\1try { \2 } catch (\\OC\\Authentication\\Exceptions\\InvalidTokenException $e) {}'
