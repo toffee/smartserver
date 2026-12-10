@@ -67,6 +67,14 @@
     mode: 0644
   notify: "restart screenoff"
 
+# Convert some WARN into INFO
+- name: copy fluentd config
+  vars:
+    config_file: "templates/etc/fluent/_.ansible.d/hosts.conf"
+  include_tasks: roles/fluentd/shared/add_config.yml
+  tags: ['fluentd_config']
+  when: "monitoring_enabled"
+
 - name: privileged vpn clients
   set_fact:
     vpn_privileged_ips: |

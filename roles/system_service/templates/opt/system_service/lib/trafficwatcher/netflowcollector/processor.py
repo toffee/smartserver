@@ -408,7 +408,7 @@ class Processor(threading.Thread):
                     start_timestamp = self.end_timestamp = 0
                     if self.device_base_error == 0:
                         self.device_base_error = time.time()
-                        logging.warning("RESET: device_base_time: {}, flowStartSysUpTime: {}, flow_ts: {}. Maybe overflow of datatype unsigned 32bit for 'flowStartSysUpTime'".format(datetime.fromtimestamp(self.device_base_time / 1000), flow["flowStartSysUpTime"], datetime.fromtimestamp(flow_ts)))
+                        logging.debug("RESET: device_base_time: {}, flowStartSysUpTime: {}, flow_ts: {}. Maybe overflow of datatype unsigned 32bit for 'flowStartSysUpTime'".format(datetime.fromtimestamp(self.device_base_time / 1000), flow["flowStartSysUpTime"], datetime.fromtimestamp(flow_ts)))
                     self.device_base_time = 0
                 else:
                     self.device_base_error = 0
