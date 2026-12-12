@@ -80,6 +80,7 @@
         '/etc/group:/host/etc/group:ro',
         '/etc/localtime:/etc/localtime:ro',
         '/etc/os-release:/host/etc/os-release:ro',
+        '/etc/sensors.d/asrock-h310m-stx.conf:/etc/sensors.d/asrock-h310m-stx.conf:ro',
 
         '/proc:/host/proc:ro',
         '/sys:/host/sys:ro',
