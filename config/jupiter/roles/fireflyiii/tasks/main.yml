@@ -83,6 +83,8 @@
       MAIL_USERNAME: "{{mailserver_username}}"
       MAIL_PASSWORD: "{{mailserver_password}}"
       MAIL_FROM: "{{root_email}}"
+      APP_DEBUG: "false"
+      LOG_LEVEL: "warning"
     container_volumes: 
       - '{{global_lib}}fireflyiii/upload:/var/www/html/storage/upload'
       - '{{global_log}}fireflyiii:/var/www/html/storage/logs'
@@ -120,6 +122,8 @@
       MAIL_USERNAME: "{{mailserver_username}}"
       MAIL_PASSWORD: "{{mailserver_password}}"
       MAIL_FROM_ADDRESS: "{{root_email}}"
+      APP_DEBUG: "false"
+      LOG_LEVEL: "warning"
     container_volumes: 
       - '{{global_lib}}fireflyiii/configurations:/var/www/html/storage/configurations'
       - '{{global_log}}fireflyiii:/var/www/html/storage/logs'
@@ -157,6 +161,8 @@
       MAIL_USERNAME: "{{mailserver_username}}"
       MAIL_PASSWORD: "{{mailserver_password}}"
       MAIL_FROM_ADDRESS: "{{root_email}}"
+      APP_DEBUG: "false"
+      LOG_LEVEL: "warning"
     container_volumes: 
       - '{{global_lib}}fireflyiii/configurations_calminia:/var/www/html/storage/configurations'
       - '{{global_log}}fireflyiii_calminia:/var/www/html/storage/logs'
