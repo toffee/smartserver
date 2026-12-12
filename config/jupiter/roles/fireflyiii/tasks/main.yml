@@ -1,7 +1,7 @@
 - name: set version
   set_fact:
-    fireflyiii_core_version: 'version-6.7.15'
-    fireflyiii_importer_version: 'version-2.3.10'
+    fireflyiii_core_version: 'version-6.7.17'
+    fireflyiii_importer_version: 'version-2.3.12'
   tags: [ 'update_notifier_config' ]
 
 - name: prepare needed folder
@@ -210,13 +210,23 @@
   include_tasks: roles/mariadb/shared/add_database.yml
   
 # ***** CRONJOB FOR IMPORT ****
-- name: create cron job
+- name: create cron job importer
   vars:
     name: "Firefly III Importer cron job"
     cmd: "podman exec --user www-data fireflyiii-importer php artisan importer:auto-import /var/www/html/storage/configurations/; exit 0"
     group: "fireflyiii"
     hour: "8"
     minute: "30"
+  include_tasks: roles/cron/shared/add_cronjob.yml
+  tags: ['cron_job']
+
+- name: create cron job importer calminia
+  vars:
+    name: "Firefly III Importer Calminia cron job"
+    cmd: "podman exec --user www-data fireflyiii-importer-calminia php artisan importer:auto-import /var/www/html/storage/configurations/; exit 0"
+    group: "fireflyiii-calminia"
+    hour: "9"
+    minute: "00"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']
 
