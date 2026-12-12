@@ -2,6 +2,14 @@
 #
 # check also "roles/frigate/templates/etc/frigate/config.yaml" to see default values which are already predefined
 
+
+ffmpeg:
+  # counterintuitive, if use bellow setting the CPU usage will increase due to copy between CPU & GPU.
+  #hwaccel_args: preset-vaapi
+  # to avoid record sound (cameras have no sound)
+  output_args:
+    record: preset-record-generic
+
 detectors:
   ov:
     type: openvino
@@ -56,6 +64,7 @@ cameras:
       enabled: true
       width: 1280
       height: 720
+      fps: 4
     webui_url: "http://{{custom_camera_01_ip}}"
   
   cam02:
@@ -75,6 +84,7 @@ cameras:
       enabled: true
       width: 1280
       height: 720
+      fps: 4
     webui_url: "http://{{custom_camera_02_ip}}"
     
   cam03:
@@ -94,6 +104,7 @@ cameras:
       enabled: true
       width: 1280
       height: 720
+      fps: 4
     webui_url: "http://{{custom_camera_03_ip}}"
     
   cam04:
@@ -113,6 +124,7 @@ cameras:
       enabled: true
       width: 1280
       height: 720
+      fps: 4
     webui_url: "http://{{custom_camera_04_ip}}"
     
   cam05:
@@ -132,4 +144,5 @@ cameras:
       enabled: true
       width: 1280
       height: 720
+      fps: 4
     webui_url: "http://{{custom_camera_05_ip}}"

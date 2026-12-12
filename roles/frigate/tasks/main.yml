@@ -156,12 +156,12 @@
   include_tasks: roles/apache/shared/add_vhost.yml
   tags: ['apache_config']
 
-#- name: copy service fluentd config
-#  vars:
-#    service_name: "frigate"
-#  include_tasks: roles/shared_libs/shared/add_fluentd_service_config.yml
-#  tags: ['fluentd_config']
-#  when: "monitoring_enabled"
+- name: copy fluentd config
+  vars:
+    config_file: "templates/etc/fluent/_.ansible.d/frigate.conf"
+  include_tasks: roles/fluentd/shared/add_config.yml
+  tags: ['fluentd_config']
+  when: "monitoring_enabled"
 
 - name: register system package dependency
   vars:
