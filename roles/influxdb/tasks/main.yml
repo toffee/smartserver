@@ -62,7 +62,7 @@
     cmd: "find {{database_backup_path}}influxdb/ -mindepth 1  -type d -mtime +3 -exec rm -rf {} +;"
     group: "influxdb"
     subgroup: "dump_cleanup"
-    hour: "0"
+    hour: "4"
     minute: "45"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']

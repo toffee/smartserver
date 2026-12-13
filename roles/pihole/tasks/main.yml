@@ -146,7 +146,7 @@
     cmd: "podman exec pihole pihole updateGravity > /dev/null"
     group: "pihole"
     subgroup: "update"
-    hour: "1"
+    hour: "6"
     minute: "0"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']

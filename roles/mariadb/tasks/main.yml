@@ -77,7 +77,7 @@
     cmd: "find {{database_backup_path}}mariadb/ -name \"*.sql.bz2\" -mtime +30 -exec rm {} +"
     group: "mariadb"
     subgroup: "dump_cleanup"
-    hour: "0"
+    hour: "3"
     minute: "45"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']
@@ -88,7 +88,7 @@
     cmd: "set -o pipefail && podman exec mariadb /usr/bin/mariadb-dump mysql -u root --quick --single-transaction -h 127.0.0.1 | bzip2 -c > {{database_backup_path}}mariadb/mysql_$(date +\\%Y-\\%m-\\%d).sql.bz2"
     group: "mariadb"
     subgroup: "dump_mysql"
-    hour: "1"
+    hour: "4"
     minute: "0"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']
