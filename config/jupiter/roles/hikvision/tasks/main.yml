@@ -24,6 +24,7 @@
     container_image: "pergolafabio/hikvision-doorbell:{{hikvision_doorbell_version}}"
     container_network: "host"
     container_no_healthcheck: yes
+    container_interactive: true
     container_env:
       CONFIG_FILE_PATH: "/etc/hikvision_doorbell/config.yml"
     container_volumes:
@@ -34,6 +35,13 @@
   tags: ['podman_container','systemd_watcher_config','systemd_service_config']
   
 # ***** DEPENDENCY CONFIGS *****
+- name: copy fluentd config
+  vars:
+    config_file: "templates/etc/fluent/_.ansible.d/hikvision.conf"
+  include_tasks: roles/fluentd/shared/add_config.yml
+  tags: ['fluentd_config']
+  when: "monitoring_enabled"
+
 - name: register update notifier
   vars:
     name: "hikvision_doorbell"

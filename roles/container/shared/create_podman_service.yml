@@ -29,6 +29,9 @@
       {% if container_privileged | default(false) %}
         "--privileged=True",
       {% endif %}
+      {% if container_interactive | default(false) %}
+        "--interactive",
+      {% endif %}
       {% if container_pid_mode is defined %}
         "--pid {{container_pid_mode}}",
       {% endif %}
