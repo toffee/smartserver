@@ -49,3 +49,8 @@
 #- name: Fix email sending domain
 #  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:app:set memories exiftool --value=/usr/bin/exiftool"
 #  changed_when: true
+
+# Disable integrity check
+- name: Disable integrity check
+  shell: "podman exec php php {{htdocs_path}}nextcloud/occ config:system:set integrity.check.disabled --value=true --type=boolean"
+  changed_when: true

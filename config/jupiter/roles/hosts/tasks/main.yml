@@ -44,6 +44,7 @@
     - { mode: "u=rw,g=r,o=r", path: "/etc/rsyslog.d/01-terminus.frule" }
     - { mode: "u=rw,g=r,o=r", path: "/etc/rsyslog.d/remote.conf" }
     - { mode: "u=rw,g=r,o=r", path: "/etc/sensors.d/asrock-h310m-stx.conf" }
+    - { mode: "u=rw,g=r,o=r", path: "/etc/sysctl.d/90-raid-speed.conf" }
   notify: "restart rsyslog"
 
 # Fix error 
