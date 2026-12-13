@@ -231,7 +231,7 @@
     name: "Firefly III Importer Calminia cron job"
     cmd: "podman exec --user www-data fireflyiii-importer-calminia php artisan importer:auto-import /var/www/html/storage/configurations/; exit 0"
     group: "fireflyiii-calminia"
-    hour: "9"
+    hour: "18"
     minute: "00"
   include_tasks: roles/cron/shared/add_cronjob.yml
   tags: ['cron_job']
