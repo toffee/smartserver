@@ -88,6 +88,13 @@
   include_tasks: roles/apache/shared/add_vhost.yml
   tags: ['apache_config']
 
+- name: copy fluentd config
+  vars:
+    config_file: "templates/etc/fluent/_.ansible.d/fittrackee.conf"
+  include_tasks: roles/fluentd/shared/add_config.yml
+  tags: ['fluentd_config']
+  when: "monitoring_enabled"
+
 - name: register update notifier
   vars:
     name: "fittrackee"
